@@ -29,16 +29,39 @@ void geometric_sum() {
     (void)acc;
 }
 
+void divisor_count() {
+    int n = 36;
+    int count = 0;
+    for (int d = 1; d <= n; ++d) {
+        if (n % d == 0) count += 1;
+    }
+    (void)count;
+}
+
+void count_vowels() {
+    std::string text = "prism bridge";
+    int vowels = 0;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        char ch = text[i];
+        if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') vowels += 1;
+    }
+    (void)vowels;
+}
+
 extern "C" int golden_quartz();
-extern "C" void clever_harbor();
-extern "C" void silver_lantern();
+extern "C" void lunar_bridge();
+extern "C" void noble_crescent();
+extern "C" void sable_beacon();
 
 int main() {
     arithmetic_sum();
     factorial_sum();
     count_zeros();
     geometric_sum();
-    clever_harbor();
-    silver_lantern();
+    divisor_count();
+    count_vowels();
+    lunar_bridge();
+    noble_crescent();
+    sable_beacon();
     return golden_quartz();
 }
