@@ -48,10 +48,27 @@ void count_vowels() {
     (void)vowels;
 }
 
+void max_of_two() {
+    int a = 33, b = 57;
+    int m = (a > b) ? a : b;
+    (void)m;
+}
+
+void greatest_divisor() {
+    int a = 48, b = 18;
+    while (b != 0) {
+        int t = a % b;
+        a = b;
+        b = t;
+    }
+    (void)a;
+}
+
 extern "C" int golden_quartz();
-extern "C" void lunar_bridge();
-extern "C" void noble_crescent();
-extern "C" void sable_beacon();
+extern "C" void verdant_compass();
+extern "C" void verdant_meadow();
+extern "C" void vivid_harbor();
+extern "C" void prime_haven();
 
 int main() {
     arithmetic_sum();
@@ -60,8 +77,11 @@ int main() {
     geometric_sum();
     divisor_count();
     count_vowels();
-    lunar_bridge();
-    noble_crescent();
-    sable_beacon();
+    max_of_two();
+    greatest_divisor();
+    verdant_compass();
+    verdant_meadow();
+    vivid_harbor();
+    prime_haven();
     return golden_quartz();
 }
