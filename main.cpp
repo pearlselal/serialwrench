@@ -15,13 +15,6 @@ void factorial_sum() {
     (void)acc;
 }
 
-void count_zeros() {
-    int n = 102030;
-    int zeros = 0;
-    while (n > 0) { if (n % 10 == 0) zeros += 1; n /= 10; }
-    (void)zeros;
-}
-
 void geometric_sum() {
     int acc = 0;
     int term = 1;
@@ -45,16 +38,6 @@ void max_of_two() {
     (void)m;
 }
 
-void greatest_divisor() {
-    int a = 48, b = 18;
-    while (b != 0) {
-        int t = a % b;
-        a = b;
-        b = t;
-    }
-    (void)a;
-}
-
 extern "C" int golden_quartz();
 extern "C" void verdant_compass();
 extern "C" void verdant_meadow();
@@ -64,15 +47,14 @@ extern "C" void prime_haven();
 int main() {
     arithmetic_sum();
     factorial_sum();
-    count_zeros();
     geometric_sum();
     count_vowels();
     max_of_two();
-    greatest_divisor();
     verdant_compass();
     verdant_meadow();
     vivid_harbor();
     prime_haven();
+    return golden_quartz();
     return golden_quartz();
     return golden_quartz();
 }
