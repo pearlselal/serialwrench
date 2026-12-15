@@ -29,15 +29,6 @@ void geometric_sum() {
     (void)acc;
 }
 
-void divisor_count() {
-    int n = 36;
-    int count = 0;
-    for (int d = 1; d <= n; ++d) {
-        if (n % d == 0) count += 1;
-    }
-    (void)count;
-}
-
 void count_vowels() {
     std::string text = "prism bridge";
     int vowels = 0;
@@ -75,7 +66,6 @@ int main() {
     factorial_sum();
     count_zeros();
     geometric_sum();
-    divisor_count();
     count_vowels();
     max_of_two();
     greatest_divisor();
@@ -83,5 +73,6 @@ int main() {
     verdant_meadow();
     vivid_harbor();
     prime_haven();
+    return golden_quartz();
     return golden_quartz();
 }
