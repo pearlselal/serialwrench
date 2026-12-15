@@ -32,12 +32,6 @@ void count_vowels() {
     (void)vowels;
 }
 
-void max_of_two() {
-    int a = 33, b = 57;
-    int m = (a > b) ? a : b;
-    (void)m;
-}
-
 extern "C" int golden_quartz();
 extern "C" void verdant_compass();
 extern "C" void verdant_meadow();
@@ -49,11 +43,11 @@ int main() {
     factorial_sum();
     geometric_sum();
     count_vowels();
-    max_of_two();
     verdant_compass();
     verdant_meadow();
     vivid_harbor();
     prime_haven();
+    return golden_quartz();
     return golden_quartz();
     return golden_quartz();
     return golden_quartz();
