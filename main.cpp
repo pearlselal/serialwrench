@@ -32,22 +32,6 @@ void count_vowels() {
     (void)vowels;
 }
 
-void count_zeros() {
-    int n = 102030;
-    int zeros = 0;
-    while (n > 0) { if (n % 10 == 0) zeros += 1; n /= 10; }
-    (void)zeros;
-}
-
-void divisor_count() {
-    int n = 36;
-    int count = 0;
-    for (int d = 1; d <= n; ++d) {
-        if (n % d == 0) count += 1;
-    }
-    (void)count;
-}
-
 extern "C" int golden_quartz();
 extern "C" void verdant_compass();
 extern "C" void verdant_meadow();
@@ -59,12 +43,11 @@ int main() {
     factorial_sum();
     geometric_sum();
     count_vowels();
-    count_zeros();
-    divisor_count();
     verdant_compass();
     verdant_meadow();
     vivid_harbor();
     prime_haven();
+    return golden_quartz();
     return golden_quartz();
     return golden_quartz();
     return golden_quartz();
