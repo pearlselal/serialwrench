@@ -82,6 +82,35 @@ void sort_vertices_kahn_order() {
     (void)result;
 }
 
+void expand_sqrt_continued_fraction() {
+    int d = 23;
+    int a0 = 0;
+    while ((a0 + 1) * (a0 + 1) <= d) ++a0;
+    std::vector<int> period;
+    int m = 0, q = 1, a = a0;
+    for (int guard = 0; guard < 50; ++guard) {
+        m = q * a - m;
+        q = (d - m * m) / q;
+        a = (a0 + m) / q;
+        period.push_back(a);
+        if (a == 2 * a0) break;
+    }
+    std::size_t period_length = period.size();
+    (void)period_length;
+}
+
+void measure_manhattan_distance() {
+    int points[4][2] = {{1, 2}, {-3, 5}, {4, -6}, {0, 0}};
+    int total = 0;
+    for (int i = 0; i < 3; ++i) {
+        int dx = points[i + 1][0] - points[i][0];
+        int dy = points[i + 1][1] - points[i][1];
+        total += (dx < 0 ? -dx : dx) + (dy < 0 ? -dy : dy);
+    }
+    int result = total;
+    (void)result;
+}
+
 extern "C" int golden_quartz();
 extern "C" void verdant_compass();
 extern "C" void verdant_meadow();
@@ -95,6 +124,8 @@ int main() {
     traverse_graph_breadth_first();
     rabin_karp_rolling_hash_search();
     sort_vertices_kahn_order();
+    expand_sqrt_continued_fraction();
+    measure_manhattan_distance();
     verdant_compass();
     verdant_meadow();
     vivid_harbor();
