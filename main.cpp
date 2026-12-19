@@ -111,6 +111,39 @@ void measure_manhattan_distance() {
     (void)result;
 }
 
+void run_busy_beaver_tape() {
+    const int tape_size = 41;
+    std::vector<int> tape(tape_size, 0);
+    int head = tape_size / 2, state = 0, steps = 0;
+    while (state != 2 && steps < 100 && head >= 0 && head < tape_size) {
+        int symbol = tape[head];
+        tape[head] = 1;
+        if (state == 0) { head += symbol ? -1 : 1; state = 1; }
+        else if (symbol) { head -= 1; state = 0; }
+        else { head += 1; state = 2; }
+        steps++;
+    }
+    int ones = 0;
+    for (int v : tape) ones += v;
+    int result = steps * 10 + ones;
+    (void)result;
+}
+
+void backspace_string_compare() {
+    std::string s = "ab#c", t = "ad#c";
+    auto typed = [](const std::string& in) {
+        std::string out;
+        for (char c : in) {
+            if (c == '#') { if (!out.empty()) out.pop_back(); }
+            else out.push_back(c);
+        }
+        return out;
+    };
+    std::string ts = typed(s), tt = typed(t);
+    bool equal = ts == tt;
+    (void)equal;
+}
+
 extern "C" int golden_quartz();
 extern "C" void verdant_compass();
 extern "C" void verdant_meadow();
@@ -126,6 +159,8 @@ int main() {
     sort_vertices_kahn_order();
     expand_sqrt_continued_fraction();
     measure_manhattan_distance();
+    run_busy_beaver_tape();
+    backspace_string_compare();
     verdant_compass();
     verdant_meadow();
     vivid_harbor();
