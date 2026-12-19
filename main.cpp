@@ -144,6 +144,36 @@ void backspace_string_compare() {
     (void)equal;
 }
 
+void normalize_unix_path() {
+    std::string path = "/a/./b/../../c/d//e/../";
+    std::vector<std::string> stack;
+    std::size_t i = 0;
+    while (i < path.size()) {
+        while (i < path.size() && path[i] == '/') ++i;
+        std::size_t j = i;
+        while (j < path.size() && path[j] != '/') ++j;
+        std::string part = path.substr(i, j - i);
+        if (part == "..") { if (!stack.empty()) stack.pop_back(); }
+        else if (!part.empty() && part != ".") stack.push_back(part);
+        i = j;
+    }
+    std::string normalized = "/";
+    for (std::size_t k = 0; k < stack.size(); ++k) normalized += (k ? "/" : "") + stack[k];
+    (void)normalized;
+}
+
+void trapezoid_twice_area() {
+    long long bottoms[3] = {6, 10, 3};
+    long long tops[3] = {4, 2, 3};
+    long long heights[3] = {5, 7, 9};
+    long long twice_total = 0;
+    for (int i = 0; i < 3; ++i) {
+        twice_total += (bottoms[i] + tops[i]) * heights[i];
+    }
+    long long result = twice_total;
+    (void)result;
+}
+
 extern "C" int golden_quartz();
 extern "C" void verdant_compass();
 extern "C" void verdant_meadow();
@@ -161,6 +191,8 @@ int main() {
     measure_manhattan_distance();
     run_busy_beaver_tape();
     backspace_string_compare();
+    normalize_unix_path();
+    trapezoid_twice_area();
     verdant_compass();
     verdant_meadow();
     vivid_harbor();
