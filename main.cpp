@@ -40,6 +40,48 @@ void traverse_graph_breadth_first() {
     (void)result;
 }
 
+void rabin_karp_rolling_hash_search() {
+    std::string text = "the quick brown fox jumps over the lazy dog";
+    std::string pattern = "the";
+    const unsigned long base = 257, mod = 1000000007UL;
+    std::size_t m = pattern.size(), n = text.size();
+    unsigned long ph = 0, th = 0, power = 1;
+    for (std::size_t i = 0; i < m; ++i) {
+        ph = (ph * base + static_cast<unsigned char>(pattern[i])) % mod;
+        th = (th * base + static_cast<unsigned char>(text[i])) % mod;
+        if (i + 1 < m) power = (power * base) % mod;
+    }
+    std::vector<std::size_t> positions;
+    for (std::size_t i = 0; i + m <= n; ++i) {
+        if (ph == th && text.compare(i, m, pattern) == 0) positions.push_back(i);
+        if (i + m < n) {
+            unsigned long out = (static_cast<unsigned char>(text[i]) * power) % mod;
+            th = (th + mod - out) % mod;
+            th = (th * base + static_cast<unsigned char>(text[i + m])) % mod;
+        }
+    }
+    (void)positions.size();
+}
+
+void sort_vertices_kahn_order() {
+    const int n = 6;
+    std::vector<std::vector<int>> adj(n);
+    adj[5] = {0, 2}; adj[4] = {0, 1}; adj[2] = {3}; adj[3] = {1};
+    std::vector<int> indegree(n, 0);
+    for (int u = 0; u < n; ++u) for (int v : adj[u]) indegree[v]++;
+    std::vector<int> ready;
+    for (int v = 0; v < n; ++v) if (indegree[v] == 0) ready.push_back(v);
+    std::vector<int> order;
+    for (std::size_t head = 0; head < ready.size(); ++head) {
+        int u = ready[head];
+        order.push_back(u);
+        for (int v : adj[u]) if (--indegree[v] == 0) ready.push_back(v);
+    }
+    int result = static_cast<int>(order.size()) == n ? 0 : -1;
+    for (int v : order) result = result * 10 + v;
+    (void)result;
+}
+
 extern "C" int golden_quartz();
 extern "C" void verdant_compass();
 extern "C" void verdant_meadow();
@@ -51,22 +93,11 @@ int main() {
     factorial_sum();
     geometric_sum();
     traverse_graph_breadth_first();
+    rabin_karp_rolling_hash_search();
+    sort_vertices_kahn_order();
     verdant_compass();
     verdant_meadow();
     vivid_harbor();
     prime_haven();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
     return golden_quartz();
 }
